@@ -1,0 +1,53 @@
+.pokedex-bg {
+  background: linear-gradient(135deg, #f4f6fb 0%, #e9eef5 100%);
+}
+
+.poke-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.poke-card:hover {
+  transform: translateY(-4px);
+}
+
+.poke-img-box {
+  width: 185px;
+  height: 185px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  padding: 12px;
+}
+
+.poke-img {
+  max-height: 160px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.22));
+  transition: transform 0.25s ease;
+}
+
+.poke-card:hover .poke-img {
+  transform: scale(1.06);
+}
+
+/* Colores por tipo */
+.tipo-fire { background: linear-gradient(135deg, #ff6b4a, #e63946); color: #fff; }
+.tipo-water { background: linear-gradient(135deg, #4ea8de, #1d70b8); color: #fff; }
+.tipo-grass { background: linear-gradient(135deg, #52b788, #2d6a4f); color: #fff; }
+.tipo-electric { background: linear-gradient(135deg, #ffd166, #f4a261); color: #1f2937; }
+.tipo-psychic { background: linear-gradient(135deg, #f77fbe, #c9184a); color: #fff; }
+.tipo-ice { background: linear-gradient(135deg, #90e0ef, #0096c7); color: #1f2937; }
+.tipo-dragon { background: linear-gradient(135deg, #7209b7, #3a0ca3); color: #fff; }
+.tipo-dark { background: linear-gradient(135deg, #343a40, #111827); color: #fff; }
+.tipo-fairy { background: linear-gradient(135deg, #ffafcc, #fb6f92); color: #fff; }
+.tipo-fighting { background: linear-gradient(135deg, #d9534f, #9e2a2b); color: #fff; }
+.tipo-poison { background: linear-gradient(135deg, #9d4edd, #5a189a); color: #fff; }
+.tipo-ground { background: linear-gradient(135deg, #ddb892, #9c6644); color: #fff; }
+.tipo-rock { background: linear-gradient(135deg, #b08968, #7f5539); color: #fff; }
+.tipo-bug { background: linear-gradient(135deg, #8ac926, #558b2f); color: #fff; }
+.tipo-ghost { background: linear-gradient(135deg, #5e60ce, #3d348b); color: #fff; }
+.tipo-steel { background: linear-gradient(135deg, #adb5bd, #6c757d); color: #fff; }
+.tipo-flying { background: linear-gradient(135deg, #74c0fc, #4dabf7); color: #1f2937; }
+.tipo-normal { background: linear-gradient(135deg, #8d99ae, #5c677d); color: #fff; }

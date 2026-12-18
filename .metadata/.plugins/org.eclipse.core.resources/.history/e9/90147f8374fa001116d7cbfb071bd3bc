@@ -1,0 +1,5 @@
+package com.pokeapi.com.mx.Service;
+
+public class PokemonService {
+
+}

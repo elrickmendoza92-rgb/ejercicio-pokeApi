@@ -1,0 +1,257 @@
+
+<div class="pokedex-bg min-vh-100 py-4 py-md-5">
+  <div class="container">
+    <!-- Encabezado -->
+    <div class="text-center mb-4">
+      <span class="badge rounded-pill text-bg-danger px-3 py-2 mb-2 shadow-sm">
+        Pokédex · Spring Boot + Angular
+      </span>
+      <h1 class="fw-bold display-6 text-dark mb-1">Buscador de Pokémon</h1>
+      <p class="text-muted mb-0">
+        Busca por nombre o ID, o genera uno aleatorio del 1 al 150
+      </p>
+    </div>
+
+    <!-- Barra de búsqueda y botones -->
+    <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 mx-auto mb-4" style="max-width: 720px;">
+      <div class="row g-2 align-items-center">
+        <div class="col-12 col-md">
+          <input
+            type="text"
+            class="form-control form-control-lg"
+            [(ngModel)]="busqueda"
+            (keyup.enter)="buscar()"
+            placeholder="Ej. pikachu, ditto o 132"
+          />
+        </div>
+
+        <div class="col-6 col-sm-auto">
+          <button
+            type="button"
+            class="btn btn-primary btn-lg w-100"
+            (click)="buscar()"
+            [disabled]="cargando"
+          >
+            Buscar
+          </button>
+        </div>
+
+        <div class="col-6 col-sm-auto">
+          <button
+            type="button"
+            class="btn btn-outline-secondary btn-lg w-100"
+            (click)="limpiarBusqueda()"
+            [disabled]="cargando"
+          >
+            Limpiar
+          </button>
+        </div>
+
+        <div class="col-12 col-sm-auto">
+          <button
+            type="button"
+            class="btn btn-success btn-lg w-100"
+            (click)="buscarAleatorio()"
+            [disabled]="cargando"
+          >
+            Aleatorio (1 - 150)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Estado de carga -->
+    <div *ngIf="cargando" class="text-center my-5">
+      <div class="spinner-border text-danger" style="width: 3rem; height: 3rem;" role="status"></div>
+      <p class="mt-3 fw-medium text-muted">Consultando Pokémon...</p>
+    </div>
+
+    <!-- Mensaje de error -->
+    <div
+      *ngIf="errorMsg && !cargando"
+      class="alert alert-danger text-center shadow-sm rounded-4 mx-auto"
+      style="max-width: 540px;"
+      role="alert"
+    >
+      {{ errorMsg }}
+    </div>
+
+    <!-- Ficha representativa del Pokémon -->
+    <div
+      *ngIf="pokemon && !cargando"
+      class="card border-0 shadow-lg rounded-4 overflow-hidden mx-auto poke-card"
+      style="max-width: 440px;"
+    >
+      <!-- Cabecera con color según tipo principal -->
+      <div
+        class="p-4 text-center text-white position-relative"
+        [ngClass]="'tipo-' + tipoPrincipal"
+      >
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="badge bg-dark bg-opacity-50 fs-6 px-3 py-2 rounded-pill">
+            #{{ pokemon.id }}
+          </span>
+          <span class="badge bg-light text-dark text-capitalize px-3 py-2 rounded-pill">
+            {{ tipoPrincipal }}
+          </span>
+        </div>
+
+        <div class="poke-img-box mx-auto my-2">
+          <img
+            [src]="imagenUrl"
+            [alt]="pokemon.name"
+            class="img-fluid poke-img"
+          />
+        </div>
+      </div>
+
+      <!-- Cuerpo de la ficha -->
+      <div class="card-body p-4 text-center bg-white">
+        <h2 class="text-capitalize fw-bold mb-3 text-dark">{{ pokemon.name }}</h2>
+
+        <!-- Tipos -->
+        <div class="mb-4">
+          <span
+            *ngFor="let t of pokemon.types"
+            class="badge text-capitalize me-2 px-3 py-2 fs-6 rounded-pill"
+            [ngClass]="'tipo-' + (t?.type?.name || 'normal')"
+          >
+            {{ t?.type?.name }}
+          </span>
+        </div>
+
+        <!-- Botón principal de detalles -->
+        <div class="d-grid gap-2 mb-3">
+          <button
+            type="button"
+            class="btn btn-dark btn-lg rounded-3"
+            (click)="abrirModal()"
+          >
+            Ver más información
+          </button>
+        </div>
+
+        <!-- Botones rápidos para cambiar de Pokémon -->
+        <div class="d-flex justify-content-between gap-2 pt-2 border-top">
+          <button
+            type="button"
+            class="btn btn-outline-dark btn-sm flex-fill"
+            (click)="cambiarId(-1)"
+            [disabled]="pokemon.id <= 1 || cargando"
+          >
+            ← Anterior
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline-dark btn-sm flex-fill"
+            (click)="buscarAleatorio()"
+            [disabled]="cargando"
+          >
+            Otro aleatorio
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline-dark btn-sm flex-fill"
+            (click)="cambiarId(1)"
+            [disabled]="cargando"
+          >
+            Siguiente →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de información detallada -->
+  <div
+    *ngIf="mostrarModal && pokemon"
+    class="modal fade show d-block"
+    tabindex="-1"
+    style="background-color: rgba(0, 0, 0, 0.6);"
+    (click)="cerrarModal()"
+  >
+    <div
+      class="modal-dialog modal-dialog-centered modal-dialog-scrollable"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header text-white rounded-top-4" [ngClass]="'tipo-' + tipoPrincipal">
+          <div class="d-flex align-items-center gap-3">
+            <img
+              [src]="imagenUrl"
+              [alt]="pokemon.name"
+              style="width: 56px; height: 56px; object-fit: contain; background: rgba(255,255,255,0.2); border-radius: 12px; padding: 4px;"
+            />
+            <div>
+              <h5 class="modal-title text-capitalize fw-bold mb-0">
+                {{ pokemon.name }}
+              </h5>
+              <small class="opacity-75">ID #{{ pokemon.id }}</small>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            (click)="cerrarModal()"
+            aria-label="Cerrar"
+          ></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <div class="row g-3 text-center mb-4">
+            <div class="col-4">
+              <div class="p-2 bg-light rounded-3">
+                <small class="text-muted d-block">Altura</small>
+                <strong class="text-dark">
+                  {{ pokemon.height ? (pokemon.height / 10) + ' m' : '-' }}
+                </strong>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-2 bg-light rounded-3">
+                <small class="text-muted d-block">Peso</small>
+                <strong class="text-dark">
+                  {{ pokemon.weight ? (pokemon.weight / 10) + ' kg' : '-' }}
+                </strong>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-2 bg-light rounded-3">
+                <small class="text-muted d-block">Exp. Base</small>
+                <strong class="text-dark">{{ experienciaBase }}</strong>
+              </div>
+            </div>
+          </div>
+
+          <h6 class="fw-bold mb-3 text-dark">Estadísticas base</h6>
+          <div *ngFor="let s of pokemon.stats" class="mb-3">
+            <div class="d-flex justify-content-between small mb-1">
+              <span class="text-capitalize fw-medium text-secondary">
+                {{ s?.stat?.name }}
+              </span>
+              <span class="fw-bold text-dark">{{ getStatValor(s) }}</span>
+            </div>
+            <div class="progress" style="height: 8px; border-radius: 999px;">
+              <div
+                class="progress-bar"
+                [ngClass]="'tipo-' + tipoPrincipal"
+                role="progressbar"
+                [style.width.%]="getStatPorcentaje(s)"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer border-0 pt-0 px-4 pb-4">
+          <button
+            type="button"
+            class="btn btn-secondary w-100 rounded-3"
+            (click)="cerrarModal()"
+          >
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,5 @@
+package com.pokeapi.com.mx.RestClientConfig;
+
+public class RestClientConfig {
+
+}

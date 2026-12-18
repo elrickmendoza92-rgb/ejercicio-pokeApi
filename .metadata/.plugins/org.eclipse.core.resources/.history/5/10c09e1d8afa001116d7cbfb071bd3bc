@@ -1,0 +1,23 @@
+package com.pokeapi.com.mx.Model;
+
+import org.w3c.dom.TypeInfo;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class TypeSlot {
+	private TypeInfo type;
+	
+	public TypeSlot() {
+		
+	}
+	
+	public TypeInfo getType( ) {
+		return type;
+	}
+	
+	public void setType(TypeInfo type) {
+		this.type = type;
+	}
+
+}

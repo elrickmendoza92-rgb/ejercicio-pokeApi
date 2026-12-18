@@ -1,0 +1,5 @@
+package com.pokeapi.com.mx.Model;
+
+public class TypeSlot {
+
+}
